@@ -23,10 +23,12 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sea);outline-of
 .path:before{content:"";position:absolute;left:0;right:0;top:12px;border-top:4px dashed var(--sea);opacity:.35}
 .path i{position:absolute;top:0;font-style:normal;font-size:20px;transition:left .5s cubic-bezier(.3,1.4,.5,1);transform:translateX(-50%)}
 .path b{position:absolute;right:-6px;top:2px;font-size:18px}
-.mascot{display:flex;align-items:flex-end;gap:8px;margin-bottom:6px;flex:none}
+.mascot{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex:none}
 .mascot svg{width:56px;height:56px;flex:none;animation:bob 2.4s ease-in-out infinite}
-.bubble{position:relative;background:var(--white);border:3px solid var(--sea);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px;flex:1;margin-bottom:8px}
-.bubble:before{content:"";position:absolute;left:-12px;bottom:14px;width:18px;height:18px;background:var(--white);border-left:3px solid var(--sea);border-bottom:3px solid var(--sea);transform:rotate(45deg)}
+.bubble{position:relative;background:var(--white);border:3px solid var(--sea);border-radius:20px;padding:4px 12px;font-weight:700;font-size:15px;flex:1;margin:0}
+.bubble:before,.bubble:after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:0;height:0;border:solid transparent;border-left-width:0}
+.bubble:before{left:-15px;border-width:10px 12px 10px 0;border-right-color:var(--sea)}
+.bubble:after{left:-12px;border-width:8px 12px 8px 0;border-right-color:#fff}
 .qc{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px}
 .q{font-size:clamp(20px,3.8dvh,28px);font-weight:800;text-align:center;margin:0;line-height:1.1;flex:none}
 .hint{text-align:center;color:#4a6590;font-size:14px;margin-bottom:8px;flex:none}
@@ -42,6 +44,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--sea);outline-of
 .grid.kz{flex:none;grid-auto-rows:40px}
 .grid.kz button{font-size:20px;border-radius:14px;box-shadow:0 3px 0 var(--sea)}
 .tog{margin:6px auto 0;background:var(--white);border:3px solid var(--sea);border-radius:99px;padding:0 12px;font-weight:700;font-size:14px}
+.zb.zo{right:48px;pointer-events:auto;cursor:pointer;font-weight:800;font-size:24px;line-height:1;padding:0;color:var(--ink)}
 .ask{position:absolute;left:8px;top:8px;background:var(--white);border:3px solid var(--sea);border-radius:99px;padding:0 12px;font-weight:800;font-size:16px}
 .zb{position:absolute;right:8px;bottom:8px;background:var(--white);border:3px solid var(--sea);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:17px;pointer-events:none}
 .ans{display:flex;gap:8px;margin-top:8px;flex:none}
@@ -212,14 +215,17 @@ function drawFlat(x,w,h){
   if(it.k==="city"){p=P(it.pt[0],it.pt[1]);x.fillStyle="#14325c";x.beginPath();x.arc(p[0],p[1],2.6/z,0,7);x.fill();badge(p[0]+rr*.8,p[1]-rr*.8,t,rr)}
   else{if(it.k==="sea")p=P(it.mid[0],it.mid[1]);else if(it.k==="cont"){p=P(LABC[it.c][0],LABC[it.c][1]);r0=rr*1.15}else p=P(it.line[it.line.length>>1][0],it.line[it.line.length>>1][1]);badge(p[0],p[1],t,r0)}});x.restore()}
 var FZ={z:1,fx:.5,fy:.5};
-function setupFlat(){var c=document.getElementById("fc"),wrap=document.getElementById("mw"),zi=document.getElementById("zi");
- function paint(){var dpr=window.devicePixelRatio||1,w=wrap.clientWidth,hh=wrap.clientHeight;c.width=w*dpr;c.height=hh*dpr;var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);drawFlat(x,w,hh);zi.textContent=FZ.z>1.05?"↩":"🔍"}
+function setupFlat(){var c=document.getElementById("fc"),wrap=document.getElementById("mw"),zi=document.getElementById("zi"),zo=document.getElementById("zo"),ZS=[1,3,6];
+ function paint(){var dpr=window.devicePixelRatio||1,w=wrap.clientWidth,hh=wrap.clientHeight;c.width=w*dpr;c.height=hh*dpr;var x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);drawFlat(x,w,hh);zi.textContent=FZ.z>5?"↩":"🔍";zo.style.display=FZ.z>1.05?"grid":"none"}
+ function idx(){return FZ.z>4.5?2:FZ.z>1.5?1:0}
  function clamp(){var m=.5/FZ.z;FZ.fx=Math.max(m,Math.min(1-m,FZ.fx));FZ.fy=Math.max(m,Math.min(1-m,FZ.fy))}
  function anim(to){var f={z:FZ.z,fx:FZ.fx,fy:FZ.fy},t0=performance.now();(function st(n){var u=Math.min(1,(n-t0)/240),e=1-Math.pow(1-u,3);FZ.z=f.z+(to.z-f.z)*e;FZ.fx=f.fx+(to.fx-f.fx)*e;FZ.fy=f.fy+(to.fy-f.fy)*e;clamp();paint();if(u<1&&c.isConnected)requestAnimationFrame(st)})(t0)}
  var dn=null;wrap.style.touchAction="none";
  wrap.onpointerdown=function(e){dn={x:e.clientX,y:e.clientY,fx:FZ.fx,fy:FZ.fy,m:false};wrap.setPointerCapture(e.pointerId)};
  wrap.onpointermove=function(e){if(!dn)return;var dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.abs(dx)+Math.abs(dy)>6)dn.m=true;if(dn.m&&FZ.z>1){FZ.fx=dn.fx-dx/(wrap.clientWidth*FZ.z);FZ.fy=dn.fy-dy/(wrap.clientHeight*FZ.z);clamp();paint()}};
- wrap.onpointerup=function(e){if(!dn)return;var d=dn;dn=null;if(d.m)return;if(FZ.z>1.05)anim({z:1,fx:.5,fy:.5});else{var r=wrap.getBoundingClientRect();anim({z:3,fx:(e.clientX-r.left)/r.width,fy:(e.clientY-r.top)/r.height})}};
+ wrap.onpointerup=function(e){if(!dn)return;var d=dn;dn=null;if(d.m)return;var k=idx();if(k===2)anim({z:1,fx:.5,fy:.5});else{var r=wrap.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;anim({z:ZS[k+1],fx:FZ.fx+(px-.5)/FZ.z,fy:FZ.fy+(py-.5)/FZ.z})}};
+ zo.onpointerdown=function(e){e.stopPropagation()};zo.onpointerup=function(e){e.stopPropagation()};
+ zo.onclick=function(e){e.stopPropagation();var k=idx();anim(k<=1?{z:1,fx:.5,fy:.5}:{z:ZS[k-1],fx:FZ.fx,fy:FZ.fy})};
  wrap.onpointercancel=function(){dn=null};
  paint();if(window.ResizeObserver)new ResizeObserver(paint).observe(wrap)}
 /* ---------- Schermen ---------- */
@@ -240,8 +246,8 @@ function question(){
  if(L.m===0){
   var opts=g.items.map(function(x){return x.a});
   var cols=opts.length>12?5:4;
-  root.innerHTML=top+'<div class="card qc"><div class="q">'+q.n+'</div><div class="hint">'+g.hint+'</div><div class="mapwrap flat" id="mw"><canvas id="fc" aria-label="Wereldkaart met cijfers en letters"></canvas><span class="zb" id="zi">🔍</span></div><div class="grid kz" style="grid-template-columns:repeat('+cols+',1fr);margin-top:8px">'+opts.map(function(o){return '<button data-o="'+o+'">'+o+'</button>'}).join("")+'</div><div class="fb" id="fb"></div><button class="big" id="nx" style="visibility:hidden">Volgende ✈️</button></div>';
-  setupFlat();
+  root.innerHTML=top+'<div class="card qc"><div class="q">'+q.n+'</div><div class="hint">'+g.hint+'</div><div class="mapwrap flat" id="mw"><canvas id="fc" aria-label="Wereldkaart met cijfers en letters"></canvas><button class="zb zo" id="zo" aria-label="Uitzoomen" style="display:none">−</button><span class="zb" id="zi">🔍</span></div><div class="grid kz" style="grid-template-columns:repeat('+cols+',1fr);margin-top:8px">'+opts.map(function(o){return '<button data-o="'+o+'">'+o+'</button>'}).join("")+'</div><div class="fb" id="fb"></div><button class="big" id="nx" style="visibility:hidden">Volgende ✈️</button></div>';
+  FZ={z:1,fx:.5,fy:.5};setupFlat();
   var btns=root.querySelectorAll(".grid button");
   btns.forEach(function(b){b.onclick=function(){if(answered)return;answered=true;var ok=b.dataset.o===q.a,fb=document.getElementById("fb");
    if(ok){b.className="ok";reward(q,true,document.getElementById("say"),document.getElementById("m"),fb)}
